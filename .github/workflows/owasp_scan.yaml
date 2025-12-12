@@ -1,0 +1,22 @@
+name: OWASP ZAP Integration with GitHub Actions
+
+on:
+  push:
+    branches: [dev]
+
+jobs:
+  zap_scan:
+    runs-on: ubuntu-latest
+    name: Scan the web application
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+
+      - name: ZAP Scan
+        uses: zaproxy/action-baseline@v0.6.1
+        with:
+          docker_name: 'owasp/zap2docker-stable'
+          target: 'http://127.0.0.1:3000/'
+          rules_file_name: '.zap/rules.tsv'
+          cmd_options: '-a'
