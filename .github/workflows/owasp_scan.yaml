@@ -5,7 +5,7 @@ on:
     branches: [dev]
 
 jobs:
-  zap-scan:
+  zapscan:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,13 +40,3 @@ jobs:
           allow_issue_writing: true
           issue_title: "ZAP Baseline Scan Report"
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifact_name: zap-dast-report
-
-      - name: Upload ZAP Report
-        uses: actions/upload-artifact@v4
-        with:
-          name: zap-report
-          path: |
-            report_html.html
-            report_md.md
-            report_json.json
