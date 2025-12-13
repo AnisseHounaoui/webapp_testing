@@ -5,7 +5,7 @@ on:
     branches: [dev]
 
 jobs:
-  zap_scan:
+  zap-scan:
     runs-on: ubuntu-latest
     permissions:
       contents: read
