@@ -7,6 +7,11 @@ on:
 jobs:
   zap_scan:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+
     name: Scan the web application
     steps:
       - name: Checkout code
@@ -32,3 +37,6 @@ jobs:
           target: 'http://127.0.0.1:3000/'
           rules_file_name: '.zap/rules.tsv'
           cmd_options: '-a'
+          allow_issue_writing: true
+          issue_title: "ZAP Baseline Scan Report"
+          token: ${{ secrets.GITHUB_TOKEN }}
