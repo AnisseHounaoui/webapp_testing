@@ -4,7 +4,6 @@ on:
   push:
     branches: [dev]
 
-
 jobs:
   sonar-scan:
     runs-on: ubuntu-latest
@@ -13,7 +12,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: '18'
@@ -25,8 +24,8 @@ jobs:
         uses: sonarsource/sonarcloud-github-action@v2
         with:
           projectBaseDir: .
-          organization: GuShls1    
-          projectKey: anissehounaoui  
+          organization: GuShls1
+          projectKey: anissehounaoui
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
