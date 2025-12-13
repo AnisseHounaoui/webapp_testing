@@ -1,8 +1,9 @@
-name: Run SonarQube with Maven
+name: SonarCloud Scan
 
 on:
   push:
     branches: [dev]
+
 
 jobs:
   sonar-scan:
@@ -10,8 +11,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
-
+        uses: actions/checkout@v3
 
       - name: Setup Node
         uses: actions/setup-node@v3
@@ -25,8 +25,8 @@ jobs:
         uses: sonarsource/sonarcloud-github-action@v2
         with:
           projectBaseDir: .
-          organization: GuShls1      
-          projectKey: anissehounaoui
+          organization: GuShls1    
+          projectKey: anissehounaoui  
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} 
