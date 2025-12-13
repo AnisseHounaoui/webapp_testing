@@ -23,6 +23,10 @@ jobs:
 
       - name: SonarCloud Scan
         uses: sonarsource/sonarcloud-github-action@v2
+        with:
+          projectBaseDir: .
+          organization: GuShls1      
+          projectKey: anissehounaoui
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
